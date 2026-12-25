@@ -1,8 +1,7 @@
 @echo off
+setlocal
 cd /d "%~dp0"
-py -3.13 -c "import PyQt5" >nul 2>&1
-if not errorlevel 1 (
-    py -3.13 main.py %*
-) else (
-    python main.py %*
-)
+if not defined QTDIR if exist "D:\Qt\5.15.2\msvc2019_64" set "QTDIR=D:\Qt\5.15.2\msvc2019_64"
+if not defined QTDIR if exist "C:\Qt\5.15.2\msvc2019_64" set "QTDIR=C:\Qt\5.15.2\msvc2019_64"
+if defined QTDIR set "PATH=%QTDIR%\bin;%PATH%"
+cargo run --release -- %*

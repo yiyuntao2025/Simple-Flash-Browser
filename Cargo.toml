@@ -1,0 +1,10 @@
+[package]
+name = "flash-browser"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
+
+[build-dependencies]
+cc = "1"

@@ -1,6 +1,4 @@
-from __future__ import annotations
-
-_BOOTSTRAP = r"""
+const BOOTSTRAP: &str = r#"
 (function () {
   if (location.hostname === "127.0.0.1" && location.port === "__PORT__") {
     return;
@@ -45,8 +43,10 @@ _BOOTSTRAP = r"""
     });
   }
 })();
-"""
+"#;
 
-
-def bootstrap_script(port: int, base: str) -> str:
-    return _BOOTSTRAP.replace("__BASE__", base).replace("__PORT__", str(port))
+pub fn bootstrap_script(port: u16, base: &str) -> String {
+    BOOTSTRAP
+        .replace("__BASE__", base)
+        .replace("__PORT__", &port.to_string())
+}
