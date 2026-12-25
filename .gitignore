@@ -7,4 +7,5 @@ venv/
 *.log
 build/
 target/
+dist/
 
